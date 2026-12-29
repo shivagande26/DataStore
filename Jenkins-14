@@ -51,7 +51,8 @@ pipeline {
       steps {
         sh """
           echo "-------- Scanning Docker Image --------"
-          trivy image datastore:"${App_Version}" --skip-version-check
+          mkdir -p /var/tmp/trivy-tmp /var/tmp/trivy-cache
+          TMPDIR=/var/tmp/trivy-tmp trivy image --cache-dir /var/tmp/trivy-cache datastore:"${App_Version}"
           echo "-------- Scanning Docker Image Complete --------"
         """
       }
