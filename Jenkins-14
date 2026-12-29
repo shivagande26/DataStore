@@ -51,7 +51,7 @@ pipeline {
       steps {
         sh """
           echo "-------- Scanning Docker Image --------"
-          trivy image datastore:"${App_Version}"
+          trivy image datastore:"${App_Version}" --skip-version-check
           echo "-------- Scanning Docker Image Complete --------"
         """
       }
